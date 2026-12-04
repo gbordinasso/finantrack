@@ -1,0 +1,12 @@
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# Credenciais e logs
+.env
+*.log
+
+# Sistema
+.DS_Store
+Thumbs.db
