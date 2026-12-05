@@ -9,4 +9,6 @@ import java.util.List;
 public interface CategoriaRepository extends JpaRepository<Categoria, Long> {
 
     List<Categoria> findByTipoAndAtivaTrue(TipoTransacao tipo);
+
+    boolean existsByNomeIgnoreCaseAndTipo(String nome, TipoTransacao tipo);
 }
