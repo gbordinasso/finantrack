@@ -1,8 +1,6 @@
 package com.finantrack.api.service;
 
-import com.finantrack.api.dto.ResumoFiltroResponse;
-import com.finantrack.api.dto.TransacaoRequest;
-import com.finantrack.api.dto.TransacaoResponse;
+import com.finantrack.api.dto.*;
 import com.finantrack.api.model.Categoria;
 import com.finantrack.api.model.TipoTransacao;
 import com.finantrack.api.model.Transacao;
@@ -10,14 +8,19 @@ import com.finantrack.api.model.Usuario;
 import com.finantrack.api.repository.CategoriaRepository;
 import com.finantrack.api.repository.TransacaoRepository;
 import com.finantrack.api.repository.UsuarioRepository;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.YearMonth;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class TransacaoService {
@@ -157,7 +160,7 @@ public class TransacaoService {
                     "A data inicial não pode ser maior que a data final");
         }
 
-        return new LocalDate[] {dataInicial, dataFinal};
+        return new LocalDate[]{dataInicial, dataFinal};
     }
 
     @Transactional(readOnly = true)
@@ -170,5 +173,68 @@ public class TransacaoService {
                 transacaoRepository.somarPorTipo(emailUsuario, TipoTransacao.RECEITA, periodo[0], periodo[1]),
                 transacaoRepository.somarPorTipo(emailUsuario, TipoTransacao.DESPESA, periodo[0], periodo[1])
         );
+    }
+
+    @Transactional(readOnly = true)
+    public ResumoGeralResponse resumoGeral(String emailUsuario) {
+        BigDecimal receitas = transacaoRepository
+                .somarPorTipo(emailUsuario, TipoTransacao.RECEITA, null, null);
+
+        BigDecimal despesas = transacaoRepository
+                .somarPorTipo(emailUsuario, TipoTransacao.DESPESA, null, null);
+
+        return new ResumoGeralResponse(receitas.subtract(despesas), receitas, despesas);
+    }
+
+    @Transactional(readOnly = true)
+    public ResumoMesResponse resumoMes(String emailUsuario, YearMonth mes) {
+        YearMonth mesReferencia = (mes != null) ? mes : YearMonth.now();
+
+        LocalDate inicio = mesReferencia.atDay(1);
+        LocalDate fim = mesReferencia.atEndOfMonth();
+
+        BigDecimal receitas = transacaoRepository
+                .somarPorTipo(emailUsuario, TipoTransacao.RECEITA, inicio, fim);
+        BigDecimal despesas = transacaoRepository
+                .somarPorTipo(emailUsuario, TipoTransacao.DESPESA, inicio, fim);
+
+        return new ResumoMesResponse(mesReferencia, receitas, despesas, receitas.subtract(despesas));
+    }
+
+    @Transactional(readOnly = true)
+    public List<GastoCategoriaResponse> gastosPorCategoria(String emailUsuario, YearMonth mes) {
+        YearMonth mesReferencia = (mes != null) ? mes : YearMonth.now();
+
+        Map<Long, BigDecimal> totais = new HashMap<>();
+
+        for (TotalPorCategoria t : transacaoRepository.somarPorCategoria(
+                emailUsuario, TipoTransacao.DESPESA,
+                mesReferencia.atDay(1), mesReferencia.atEndOfMonth())) {
+            totais.put(t.categoriaId(), t.total());
+        }
+
+        BigDecimal totalGeral = totais.values().stream()
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        return categoriaRepository.findByTipoAndAtivaTrue(TipoTransacao.DESPESA)
+                .stream()
+                .map(c -> {
+                    BigDecimal total = totais.getOrDefault(c.getId(), BigDecimal.ZERO);
+                    BigDecimal percentual = totalGeral.signum() == 0
+                            ? BigDecimal.ZERO
+                            : total.multiply(BigDecimal.valueOf(100))
+                            .divide(totalGeral, 0, RoundingMode.HALF_UP);
+                    return new GastoCategoriaResponse(
+                            c.getId(), c.getNome(), c.getIcone(), total, percentual);
+                })
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<TransacaoResponse> recentes(String emailUsuario) {
+        return transacaoRepository.buscarRecentes(emailUsuario, PageRequest.of(0, 5))
+                .stream()
+                .map(this::paraResponse)
+                .toList();
     }
 }
