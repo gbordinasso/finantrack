@@ -1,5 +1,6 @@
 package com.finantrack.api.service;
 
+import com.finantrack.api.dto.AlterarEmailRequest;
 import com.finantrack.api.dto.AlterarSenhaRequest;
 import com.finantrack.api.dto.AtualizarPerfilRequest;
 import com.finantrack.api.dto.UsuarioResponse;
@@ -21,20 +22,20 @@ public class PerfilService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    public UsuarioResponse buscar(String emailUsuario) {
+    public UsuarioResponse buscar(Long usuarioId) {
 
-        return paraResponse(buscarUsuario(emailUsuario));
+        return paraResponse(buscarUsuario(usuarioId));
     }
 
-    public UsuarioResponse atualizarNome(String emailUsuario, AtualizarPerfilRequest request) {
-        Usuario usuario = buscarUsuario(emailUsuario);
+    public UsuarioResponse atualizarNome(Long usuarioId, AtualizarPerfilRequest request) {
+        Usuario usuario = buscarUsuario(usuarioId);
         usuario.setNome(request.nome().trim());
 
         return paraResponse(usuarioRepository.save(usuario));
     }
 
-    public void alterarSenha(String emailUsuario, AlterarSenhaRequest request) {
-        Usuario usuario = buscarUsuario(emailUsuario);
+    public void alterarSenha(Long usuarioId, AlterarSenhaRequest request) {
+        Usuario usuario = buscarUsuario(usuarioId);
 
         if (!passwordEncoder.matches(request.senhaAtual(), usuario.getSenha())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Senha atual incorreta");
@@ -50,8 +51,31 @@ public class PerfilService {
         usuarioRepository.save(usuario);
     }
 
-    private Usuario buscarUsuario(String emailUsuario) {
-        return usuarioRepository.findByEmail(emailUsuario)
+    public UsuarioResponse alterarEmail(Long usuarioId, AlterarEmailRequest request) {
+        Usuario usuario = buscarUsuario(usuarioId);
+
+        if (!passwordEncoder.matches(request.senhaAtual(), usuario.getSenha())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Senha atual incorreta");
+        }
+
+        String novoEmail = request.novoEmail().trim().toLowerCase();
+
+        if (novoEmail.equals(usuario.getEmail())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "O novo e-mail deve ser diferente do atual");
+        }
+
+        if (usuarioRepository.existsByEmail(novoEmail)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "E-mail já cadastrado");
+        }
+
+        usuario.setEmail(novoEmail);
+
+        return paraResponse(usuarioRepository.save(usuario));
+    }
+
+    private Usuario buscarUsuario(Long usuarioId) {
+        return usuarioRepository.findById(usuarioId)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.UNAUTHORIZED, "Usuário não encontrado"));
     }

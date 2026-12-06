@@ -38,8 +38,8 @@ public class TransacaoService {
     }
 
     @Transactional
-    public TransacaoResponse criar(String emailUsuario, TransacaoRequest request) {
-        Usuario usuario = usuarioRepository.findByEmail(emailUsuario)
+    public TransacaoResponse criar(Long usuarioId, TransacaoRequest request) {
+        Usuario usuario = usuarioRepository.findById(usuarioId)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.UNAUTHORIZED, "Usuário não encontrado"));
 
@@ -84,28 +84,28 @@ public class TransacaoService {
     }
 
     @Transactional(readOnly = true)
-    public List<TransacaoResponse> listar(String emailUsuario, TipoTransacao tipo,
+    public List<TransacaoResponse> listar(Long usuarioId, TipoTransacao tipo,
                                           YearMonth mes, LocalDate dataInicial, LocalDate dataFinal) {
 
         LocalDate[] periodo = resolverPeriodo(mes, dataInicial, dataFinal);
 
-        return transacaoRepository.filtrar(emailUsuario, tipo, periodo[0], periodo[1])
+        return transacaoRepository.filtrar(usuarioId, tipo, periodo[0], periodo[1])
                 .stream()
                 .map(this::paraResponse)
                 .toList();
     }
 
     @Transactional(readOnly = true)
-    public TransacaoResponse buscarPorId(String emailUsuario, Long id) {
-        Transacao transacao = transacaoRepository.findByIdAndUsuarioEmail(id, emailUsuario)
+    public TransacaoResponse buscarPorId(Long usuarioId, Long id) {
+        Transacao transacao = transacaoRepository.findByIdAndUsuarioId(id, usuarioId)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Transação não encontrada"));
         return paraResponse(transacao);
     }
 
     @Transactional
-    public TransacaoResponse editar(String emailUsuario, Long id, TransacaoRequest request) {
-        Transacao transacao = transacaoRepository.findByIdAndUsuarioEmail(id, emailUsuario)
+    public TransacaoResponse editar(Long usuarioId, Long id, TransacaoRequest request) {
+        Transacao transacao = transacaoRepository.findByIdAndUsuarioId(id, usuarioId)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Transação não encontrada"));
 
@@ -136,8 +136,8 @@ public class TransacaoService {
     }
 
     @Transactional
-    public void excluir(String emailUsuario, Long id) {
-        Transacao transacao = transacaoRepository.findByIdAndUsuarioEmail(id, emailUsuario)
+    public void excluir(Long usuarioId, Long id) {
+        Transacao transacao = transacaoRepository.findByIdAndUsuarioId(id, usuarioId)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Transação não encontrada"));
 
@@ -164,51 +164,51 @@ public class TransacaoService {
     }
 
     @Transactional(readOnly = true)
-    public ResumoFiltroResponse resumo(String emailUsuario, YearMonth mes,
+    public ResumoFiltroResponse resumo(Long usuarioId, YearMonth mes,
                                        LocalDate dataInicial, LocalDate dataFinal) {
         LocalDate[] periodo = resolverPeriodo(mes, dataInicial, dataFinal);
 
         return new ResumoFiltroResponse(
-                transacaoRepository.contar(emailUsuario, periodo[0], periodo[1]),
-                transacaoRepository.somarPorTipo(emailUsuario, TipoTransacao.RECEITA, periodo[0], periodo[1]),
-                transacaoRepository.somarPorTipo(emailUsuario, TipoTransacao.DESPESA, periodo[0], periodo[1])
+                transacaoRepository.contar(usuarioId, periodo[0], periodo[1]),
+                transacaoRepository.somarPorTipo(usuarioId, TipoTransacao.RECEITA, periodo[0], periodo[1]),
+                transacaoRepository.somarPorTipo(usuarioId, TipoTransacao.DESPESA, periodo[0], periodo[1])
         );
     }
 
     @Transactional(readOnly = true)
-    public ResumoGeralResponse resumoGeral(String emailUsuario) {
+    public ResumoGeralResponse resumoGeral(Long usuarioId) {
         BigDecimal receitas = transacaoRepository
-                .somarPorTipo(emailUsuario, TipoTransacao.RECEITA, null, null);
+                .somarPorTipo(usuarioId, TipoTransacao.RECEITA, null, null);
 
         BigDecimal despesas = transacaoRepository
-                .somarPorTipo(emailUsuario, TipoTransacao.DESPESA, null, null);
+                .somarPorTipo(usuarioId, TipoTransacao.DESPESA, null, null);
 
         return new ResumoGeralResponse(receitas.subtract(despesas), receitas, despesas);
     }
 
     @Transactional(readOnly = true)
-    public ResumoMesResponse resumoMes(String emailUsuario, YearMonth mes) {
+    public ResumoMesResponse resumoMes(Long usuarioId, YearMonth mes) {
         YearMonth mesReferencia = (mes != null) ? mes : YearMonth.now();
 
         LocalDate inicio = mesReferencia.atDay(1);
         LocalDate fim = mesReferencia.atEndOfMonth();
 
         BigDecimal receitas = transacaoRepository
-                .somarPorTipo(emailUsuario, TipoTransacao.RECEITA, inicio, fim);
+                .somarPorTipo(usuarioId, TipoTransacao.RECEITA, inicio, fim);
         BigDecimal despesas = transacaoRepository
-                .somarPorTipo(emailUsuario, TipoTransacao.DESPESA, inicio, fim);
+                .somarPorTipo(usuarioId, TipoTransacao.DESPESA, inicio, fim);
 
         return new ResumoMesResponse(mesReferencia, receitas, despesas, receitas.subtract(despesas));
     }
 
     @Transactional(readOnly = true)
-    public List<GastoCategoriaResponse> gastosPorCategoria(String emailUsuario, YearMonth mes) {
+    public List<GastoCategoriaResponse> gastosPorCategoria(Long usuarioId, YearMonth mes) {
         YearMonth mesReferencia = (mes != null) ? mes : YearMonth.now();
 
         Map<Long, BigDecimal> totais = new HashMap<>();
 
         for (TotalPorCategoria t : transacaoRepository.somarPorCategoria(
-                emailUsuario, TipoTransacao.DESPESA,
+                usuarioId, TipoTransacao.DESPESA,
                 mesReferencia.atDay(1), mesReferencia.atEndOfMonth())) {
             totais.put(t.categoriaId(), t.total());
         }
@@ -231,8 +231,8 @@ public class TransacaoService {
     }
 
     @Transactional(readOnly = true)
-    public List<TransacaoResponse> recentes(String emailUsuario) {
-        return transacaoRepository.buscarRecentes(emailUsuario, PageRequest.of(0, 5))
+    public List<TransacaoResponse> recentes(Long usuarioId) {
+        return transacaoRepository.buscarRecentes(usuarioId, PageRequest.of(0, 5))
                 .stream()
                 .map(this::paraResponse)
                 .toList();

@@ -1,5 +1,7 @@
 package com.finantrack.api.controller;
 
+import com.finantrack.api.config.UsuarioLogado;
+import com.finantrack.api.dto.AlterarEmailRequest;
 import com.finantrack.api.dto.AlterarSenhaRequest;
 import com.finantrack.api.dto.AtualizarPerfilRequest;
 import com.finantrack.api.dto.UsuarioResponse;
@@ -22,19 +24,25 @@ public class PerfilController {
     @GetMapping
     public UsuarioResponse buscar(Authentication authentication) {
 
-        return perfilService.buscar(authentication.getName());
+        return perfilService.buscar(UsuarioLogado.id(authentication));
     }
 
     @PutMapping
     public UsuarioResponse atualizarNome(Authentication authentication,
                                          @Valid @RequestBody AtualizarPerfilRequest request) {
-        return perfilService.atualizarNome(authentication.getName(), request);
+        return perfilService.atualizarNome(UsuarioLogado.id(authentication), request);
     }
 
     @PutMapping("/senha")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void alterarSenha(Authentication authentication,
                              @Valid @RequestBody AlterarSenhaRequest request) {
-        perfilService.alterarSenha(authentication.getName(), request);
+        perfilService.alterarSenha(UsuarioLogado.id(authentication), request);
+    }
+
+    @PutMapping("/email")
+    public UsuarioResponse alterarEmail(Authentication authentication,
+                                        @Valid @RequestBody AlterarEmailRequest request) {
+        return perfilService.alterarEmail(UsuarioLogado.id(authentication), request);
     }
 }

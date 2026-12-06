@@ -1,5 +1,6 @@
 package com.finantrack.api.controller;
 
+import com.finantrack.api.config.UsuarioLogado;
 import com.finantrack.api.dto.*;
 import com.finantrack.api.model.TipoTransacao;
 import com.finantrack.api.service.TransacaoService;
@@ -28,7 +29,7 @@ public class TransacaoController {
     public TransacaoResponse criar(Authentication authentication,
                                    @Valid @RequestBody TransacaoRequest request) {
 
-        return transacaoService.criar(authentication.getName(), request);
+        return transacaoService.criar(UsuarioLogado.id(authentication), request);
     }
 
     @GetMapping
@@ -39,14 +40,14 @@ public class TransacaoController {
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dataInicial,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dataFinal) {
 
-        return transacaoService.listar(authentication.getName(), tipo, mes, dataInicial, dataFinal);
+        return transacaoService.listar(UsuarioLogado.id(authentication), tipo, mes, dataInicial, dataFinal);
     }
 
     @GetMapping("/{id}")
     public TransacaoResponse buscarPorId(Authentication authentication,
                                          @PathVariable Long id) {
 
-        return transacaoService.buscarPorId(authentication.getName(), id);
+        return transacaoService.buscarPorId(UsuarioLogado.id(authentication), id);
     }
 
     @PutMapping("/{id}")
@@ -54,14 +55,14 @@ public class TransacaoController {
                                     @PathVariable Long id,
                                     @Valid @RequestBody TransacaoRequest request) {
 
-        return transacaoService.editar(authentication.getName(), id, request);
+        return transacaoService.editar(UsuarioLogado.id(authentication), id, request);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void excluir(Authentication authentication, @PathVariable Long id) {
 
-        transacaoService.excluir(authentication.getName(), id);
+        transacaoService.excluir(UsuarioLogado.id(authentication), id);
     }
 
     @GetMapping("/resumo")
@@ -71,6 +72,6 @@ public class TransacaoController {
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dataInicial,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dataFinal) {
 
-        return transacaoService.resumo(authentication.getName(), mes, dataInicial, dataFinal);
+        return transacaoService.resumo(UsuarioLogado.id(authentication), mes, dataInicial, dataFinal);
     }
 }

@@ -16,14 +16,14 @@ public class DashboardService {
     }
 
     @Transactional(readOnly = true)
-    public DashboardResponse montar(String emailUsuario, YearMonth mes) {
+    public DashboardResponse montar(Long usuarioId, YearMonth mes) {
         YearMonth mesReferencia = (mes != null) ? mes : YearMonth.now();
 
         return new DashboardResponse(
-                transacaoService.resumoGeral(emailUsuario),
-                transacaoService.resumoMes(emailUsuario, mesReferencia),
-                transacaoService.gastosPorCategoria(emailUsuario, mesReferencia),
-                transacaoService.recentes(emailUsuario)
+                transacaoService.resumoGeral(usuarioId),
+                transacaoService.resumoMes(usuarioId, mesReferencia),
+                transacaoService.gastosPorCategoria(usuarioId, mesReferencia),
+                transacaoService.recentes(usuarioId)
         );
     }
 }
