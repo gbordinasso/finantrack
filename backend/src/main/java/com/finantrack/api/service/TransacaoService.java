@@ -1,8 +1,10 @@
 package com.finantrack.api.service;
 
+import com.finantrack.api.dto.ResumoFiltroResponse;
 import com.finantrack.api.dto.TransacaoRequest;
 import com.finantrack.api.dto.TransacaoResponse;
 import com.finantrack.api.model.Categoria;
+import com.finantrack.api.model.TipoTransacao;
 import com.finantrack.api.model.Transacao;
 import com.finantrack.api.model.Usuario;
 import com.finantrack.api.repository.CategoriaRepository;
@@ -13,6 +15,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.List;
 
 @Service
@@ -77,8 +81,12 @@ public class TransacaoService {
     }
 
     @Transactional(readOnly = true)
-    public List<TransacaoResponse> listar(String emailUsuario) {
-        return transacaoRepository.findByUsuarioEmailOrderByDataDescIdDesc(emailUsuario)
+    public List<TransacaoResponse> listar(String emailUsuario, TipoTransacao tipo,
+                                          YearMonth mes, LocalDate dataInicial, LocalDate dataFinal) {
+
+        LocalDate[] periodo = resolverPeriodo(mes, dataInicial, dataFinal);
+
+        return transacaoRepository.filtrar(emailUsuario, tipo, periodo[0], periodo[1])
                 .stream()
                 .map(this::paraResponse)
                 .toList();
@@ -131,5 +139,36 @@ public class TransacaoService {
                         HttpStatus.NOT_FOUND, "Transação não encontrada"));
 
         transacaoRepository.delete(transacao);
+    }
+
+    private LocalDate[] resolverPeriodo(YearMonth mes, LocalDate dataInicial, LocalDate dataFinal) {
+        if (mes != null && (dataInicial != null || dataFinal != null)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Informe o mês ou o período (data inicial e/ou final), não os dois");
+        }
+
+        if (mes != null) {
+            dataInicial = mes.atDay(1);
+            dataFinal = mes.atEndOfMonth();
+        }
+
+        if (dataInicial != null && dataFinal != null && dataInicial.isAfter(dataFinal)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "A data inicial não pode ser maior que a data final");
+        }
+
+        return new LocalDate[] {dataInicial, dataFinal};
+    }
+
+    @Transactional(readOnly = true)
+    public ResumoFiltroResponse resumo(String emailUsuario, YearMonth mes,
+                                       LocalDate dataInicial, LocalDate dataFinal) {
+        LocalDate[] periodo = resolverPeriodo(mes, dataInicial, dataFinal);
+
+        return new ResumoFiltroResponse(
+                transacaoRepository.contar(emailUsuario, periodo[0], periodo[1]),
+                transacaoRepository.somarPorTipo(emailUsuario, TipoTransacao.RECEITA, periodo[0], periodo[1]),
+                transacaoRepository.somarPorTipo(emailUsuario, TipoTransacao.DESPESA, periodo[0], periodo[1])
+        );
     }
 }
