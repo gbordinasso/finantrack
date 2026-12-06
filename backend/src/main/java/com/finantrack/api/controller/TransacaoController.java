@@ -1,8 +1,6 @@
 package com.finantrack.api.controller;
 
-import com.finantrack.api.dto.ResumoFiltroResponse;
-import com.finantrack.api.dto.TransacaoRequest;
-import com.finantrack.api.dto.TransacaoResponse;
+import com.finantrack.api.dto.*;
 import com.finantrack.api.model.TipoTransacao;
 import com.finantrack.api.service.TransacaoService;
 import jakarta.validation.Valid;
