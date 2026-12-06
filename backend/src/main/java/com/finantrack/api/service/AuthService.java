@@ -52,7 +52,7 @@ public class AuthService {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "E-mail ou senha inválidos");
         }
 
-        String token = jwtService.gerarToken(usuario.getEmail(), usuario.getRole().name());
+        String token = jwtService.gerarToken(usuario.getId(), usuario.getRole().name());
 
         return new LoginResponse(token,
                 new UsuarioResponse(usuario.getId(), usuario.getNome(), usuario.getEmail()));

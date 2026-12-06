@@ -1,5 +1,6 @@
 package com.finantrack.api.controller;
 
+import com.finantrack.api.config.UsuarioLogado;
 import com.finantrack.api.dto.DashboardResponse;
 import com.finantrack.api.service.DashboardService;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -26,6 +27,6 @@ public class DashboardController {
             Authentication authentication,
             @RequestParam(required = false) @DateTimeFormat(pattern = "yyyy-MM") YearMonth mes) {
 
-        return dashboardService.montar(authentication.getName(), mes);
+        return dashboardService.montar(UsuarioLogado.id(authentication), mes);
     }
 }

@@ -23,10 +23,10 @@ public class JwtService {
         this.expiracao = expiracao;
     }
 
-    public String gerarToken(String email, String role) {
+    public String gerarToken(Long id, String role) {
         Date agora = new Date();
         return Jwts.builder()
-                .subject(email)
+                .subject(String.valueOf(id))
                 .claim("role", role)
                 .issuedAt(agora)
                 .expiration(new Date(agora.getTime() + expiracao))
@@ -34,8 +34,8 @@ public class JwtService {
                 .compact();
     }
 
-    public String extrairEmail(String token) {
-        return lerDados(token).getSubject();
+    public Long extrairId(String token) {
+        return Long.valueOf(lerDados(token).getSubject());
     }
 
     public boolean tokenValido(String token) {
