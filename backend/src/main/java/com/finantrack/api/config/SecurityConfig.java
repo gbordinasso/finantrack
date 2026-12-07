@@ -15,9 +15,13 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
 
     private final JwtAuthFilter jwtAuthFilter;
+    private final AutenticacaoEntryPoint autenticacaoEntryPoint;
+    private final AcessoNegadoHandler acessoNegadoHandler;
 
-    public SecurityConfig(JwtAuthFilter jwtAuthFilter) {
+    public SecurityConfig(JwtAuthFilter jwtAuthFilter, AutenticacaoEntryPoint autenticacaoEntryPoint, AcessoNegadoHandler acessoNegadoHandler) {
         this.jwtAuthFilter = jwtAuthFilter;
+        this.autenticacaoEntryPoint = autenticacaoEntryPoint;
+        this.acessoNegadoHandler = acessoNegadoHandler;
     }
 
     @Bean
@@ -40,6 +44,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/categorias/todas").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
+                .exceptionHandling(e -> e
+                        .authenticationEntryPoint(autenticacaoEntryPoint)
+                        .accessDeniedHandler(acessoNegadoHandler))
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
