@@ -1,0 +1,287 @@
+.auth {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+
+.auth__lateral {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 32px 36px;
+    color: #fff;
+    background:
+        radial-gradient(circle at 85% 0%, rgba(16, 185, 129, 0.28), transparent 45%),
+        #0f172a;
+}
+
+.auth__marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.auth__logo {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #10b981;
+}
+
+.auth__nome {
+    font-weight: 700;
+}
+
+.auth__painel h1 {
+    max-width: 380px;
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+.auth__painel>p {
+    max-width: 380px;
+    margin-top: 12px;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+}
+
+.auth__rodape {
+    color: #94a3b8;
+}
+
+.auth__conteudo {
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: #f8fafc;
+}
+
+.auth__cartao {
+    width: 100%;
+    max-width: 420px;
+    padding: 32px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: #fff;
+}
+
+.auth__titulo {
+    font-size: 1.5rem;
+    color: #0f172a;
+}
+
+.auth__subtitulo {
+    margin-top: 4px;
+    font-size: 0.875rem;
+    color: #64748b;
+}
+
+.auth__form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #0f172a;
+}
+
+.campo__topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.campo__entrada {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    height: 42px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.campo__entrada:focus-within {
+    border-color: #10b981;
+    background: #fff;
+}
+
+.campo__entrada input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    font-size: 0.875rem;
+    color: #0f172a;
+}
+
+.campo__olho {
+    display: grid;
+    place-items: center;
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.auth__link {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #10b981;
+    text-decoration: none;
+}
+
+.auth__link--desativado {
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+.botao {
+    height: 42px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.botao--escuro {
+    background: #0f172a;
+    color: #fff;
+}
+
+.botao--claro {
+    border-color: #e2e8f0;
+    background: #fff;
+    color: #0f172a;
+}
+
+.botao:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.auth__divisor {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.75rem;
+    color: #94a3b8;
+}
+
+.auth__divisor::before,
+.auth__divisor::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e2e8f0;
+}
+
+.auth__troca {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.resumo-demo {
+    max-width: 380px;
+    margin-top: 28px;
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.resumo-demo small {
+    color: #cbd5e1;
+}
+
+.resumo-demo strong {
+    display: block;
+    margin: 4px 0 8px;
+    font-size: 1.5rem;
+}
+
+.resumo-demo__linha {
+    display: flex;
+    margin-top: 16px;
+    gap: 16px;
+    font-size: 0.75rem;
+}
+
+.resumo-demo__entrada {
+    color: #34d399;
+}
+
+.resumo-demo__saida {
+    color: #fb7185;
+}
+
+@media (max-width: 900px) {
+    .auth {
+        grid-template-columns: 1fr;
+    }
+
+    .auth__lateral {
+        display: none;
+    }
+}
+
+
+/* Estilização da mensagem de erro */
+.auth__erro {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #dc2626;
+    font-size: 0.8rem;
+}
+
+
+
+.auth__sucesso {
+    margin-top: 16px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #ecfdf5;
+    color: #059669;
+    font-size: 0.8rem;
+}
+
+.beneficios {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 28px;
+    list-style: none;
+    font-size: 0.875rem;
+}
+
+.beneficios li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.beneficios__icone {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+}
