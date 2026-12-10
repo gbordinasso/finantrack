@@ -1,14 +1,9 @@
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/AuthContext';
 
 function Dashboard() {
-    const { usuario, sair } = useAuth()
+    const { usuario } = useAuth()
 
-    return (
-        <div>
-            <h1>Olá, {usuario.nome}!</h1>
-            <button onClick={sair}>Sair</button>
-        </div>
-    )
+    return <h1>Olá, {usuario.nome}!</h1>
 }
 
-export default Dashboard
+export default Dashboard;
