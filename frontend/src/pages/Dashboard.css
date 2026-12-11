@@ -1,0 +1,306 @@
+/* CSS geral */
+.pagina__topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.pagina__titulo {
+    font-size: 1.5rem;
+    color: #0f172a;
+}
+
+.pagina__subtitulo {
+    margin-top: 4px;
+    font-size: 0.875rem;
+    color: #64748b;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 16px;
+}
+
+.card {
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #fff;
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.card--escuro {
+    border-color: #0f172a;
+    background: #0f172a;
+    color: #cbd5e1;
+}
+
+.card__topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card__icone {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+}
+
+.card__icone--escuro {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+.card__icone--verde {
+    background: #ecfdf5;
+    color: #10b981;
+}
+
+.card__icone--vermelho {
+    background: #fff1f2;
+    color: #f43f5e;
+}
+
+.card__valor {
+    display: block;
+    margin-top: 14px;
+    font-size: 1.5rem;
+    color: #fff;
+}
+
+.card__valor--verde {
+    color: #10b981;
+}
+
+.card__valor--vermelho {
+    color: #f43f5e;
+}
+
+
+
+/* CSS Resumo do mês */
+.bloco {
+    margin-top: 16px;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.bloco__topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.bloco__titulo {
+    font-size: 1rem;
+    color: #0f172a;
+}
+
+.bloco__subtitulo {
+    margin-top: 2px;
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.seletor-mes {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.seletor-mes input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #0f172a;
+}
+
+.resumo-mes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.resumo-mes__item {
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.resumo-mes__item strong {
+    display: block;
+    margin-top: 6px;
+    font-size: 1.1rem;
+}
+
+.resumo-mes__item--verde {
+    background: #ecfdf5;
+}
+
+.resumo-mes__item--verde strong {
+    color: #10b981;
+}
+
+.resumo-mes__item--vermelho {
+    background: #fff1f2;
+}
+
+.resumo-mes__item--vermelho strong {
+    color: #f43f5e;
+}
+
+.resumo-mes__item--neutro {
+    background: #f1f5f9;
+}
+
+.resumo-mes__item--neutro strong {
+    color: #0f172a;
+}
+
+
+
+/* CSS Gastos por categoria */
+.gastos {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    list-style: none;
+}
+
+.gastos__linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.gastos__nome {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: #0f172a;
+}
+
+.gastos__icone {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.gastos__valor {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 0.85rem;
+}
+
+.gastos__valor small {
+    min-width: 32px;
+    text-align: right;
+    color: #94a3b8;
+}
+
+.gastos__trilho {
+    height: 6px;
+    border-radius: 999px;
+    background: #f1f5f9;
+}
+
+.gastos__barra {
+    height: 100%;
+    border-radius: 999px;
+    background: #f43f5e;
+}
+
+
+
+/* CSS movimentações recentes */
+.recentes {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+}
+
+.recentes__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid #f1f5f9;
+}
+
+.recentes__item:first-child {
+    border-top: none;
+}
+
+.recentes__icone {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+}
+
+.recentes__icone--verde {
+    background: #ecfdf5;
+    color: #10b981;
+}
+
+.recentes__icone--vermelho {
+    background: #fff1f2;
+    color: #f43f5e;
+}
+
+.recentes__texto {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.85rem;
+    color: #0f172a;
+}
+
+.recentes__texto small {
+    color: #94a3b8;
+}
+
+.recentes__valor {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.recentes__valor--verde {
+    color: #10b981;
+}
+
+.recentes__valor--vermelho {
+    color: #f43f5e;
+}
+
+.bloco__vazio {
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
