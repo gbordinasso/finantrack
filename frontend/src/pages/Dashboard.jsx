@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { ArrowUp, ArrowDown, Wallet, CalendarDays } from 'lucide-react';
+import { ArrowUp, ArrowDown, Wallet, CalendarDays, Plus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { buscarDashboard } from '../services/dashboardService';
 import { moeda, mesAtual, mesPorExtenso, dataCurta } from '../utils/formatar';
 import IconeCategoria from '../components/IconeCategoria';
+import ModalMovimentacao from '../components/ModalMovimentacao';
 import { Link } from 'react-router-dom';
 import './Dashboard.css';
 
@@ -11,6 +12,8 @@ function Dashboard() {
     const { usuario } = useAuth()
     const [mes, setMes] = useState(mesAtual())
     const [dados, setDados] = useState(null)
+    const [modalAberto, setModalAberto] = useState(false);
+    const [versao, setVersao] = useState(0);
     const [erro, setErro] = useState('')
     const [carregando, setCarregando] = useState(true)
 
@@ -21,7 +24,7 @@ function Dashboard() {
                 setErro(e.response ? e.response.data.mensagem : 'Não foi possível conectar ao servidor.')
             })
             .finally(() => setCarregando(false))
-    }, [mes])
+    }, [mes, versao])
 
     function trocarMes(novoMes) {
         if (!novoMes) return
@@ -39,6 +42,15 @@ function Dashboard() {
                     <h1 className="pagina__titulo">Olá, {primeiroNome}!</h1>
                     <p className="pagina__subtitulo">Confira seu resumo financeiro</p>
                 </div>
+
+                <button
+                    type="button"
+                    className="botao botao--verde botao--com-icone"
+                    onClick={() => setModalAberto(true)}
+                >
+                    <Plus size={16} />
+                    Adicionar movimentação
+                </button>
             </header>
 
             {carregando && <p>Carregando...</p>}
@@ -194,6 +206,17 @@ function Dashboard() {
                         )}
                     </section>
                 </>
+            )}
+
+            {modalAberto && (
+                <ModalMovimentacao
+                    onFechar={() => setModalAberto(false)}
+                    onSalvo={() => {
+                        setModalAberto(false)
+                        setErro('')
+                        setVersao(versao + 1)
+                    }}
+                />
             )}
         </div>
     )

@@ -88,3 +88,9 @@
     padding: 28px 32px;
     background: #f8fafc;
 }
+
+
+.layout__conteudo>div {
+    max-width: 1200px;
+    margin: 0 auto;
+}

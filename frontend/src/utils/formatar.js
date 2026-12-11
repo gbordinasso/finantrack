@@ -23,6 +23,21 @@ export function mesPorExtenso(mes) {
 const meses = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
 
 export function dataCurta(dataIso) {
-    const [ano, mes, dia] = dataIso.split('-')
-    return `${dia} ${meses[Number(mes) - 1]} ${ano}`
+    const [ano, mes, dia] = dataIso.split('-');
+
+    return `${dia} ${meses[Number(mes) - 1]} ${ano}`;
+}
+
+export function dataBR(iso) {
+    const [ano, mes, dia] = iso.split('-');
+
+    return `${dia}/${mes}/${ano}`;
+}
+
+export function hoje() {
+    const agora = new Date();
+    const mes = String(agora.getMonth() + 1).padStart(2, '0');
+    const dia = String(agora.getDate()).padStart(2, '0');
+
+    return `${agora.getFullYear()}-${mes}-${dia}`;
 }
