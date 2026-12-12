@@ -2,10 +2,9 @@
 
 Aplicação web de controle financeiro pessoal: registre receitas e despesas, acompanhe o saldo e veja para onde o dinheiro vai.
 
-> Status: back-end concluído. Front-end (React) em desenvolvimento.
-
 ## Tecnologias
 
+**Back-end**
 - Java 17
 - Spring Boot (Web, Data JPA, Security, Validation)
 - MySQL
@@ -13,27 +12,50 @@ Aplicação web de controle financeiro pessoal: registre receitas e despesas, ac
 - Springdoc OpenAPI (Swagger)
 - Maven
 
+**Front-end**
+- React (JavaScript) com Vite
+- React Router
+- Axios
+- Lucide (ícones)
+
 ## Funcionalidades
 
 - Cadastro e login com JWT e senha criptografada (BCrypt)
 - Perfis de acesso: `USER` e `ADMIN`
-- Categorias de receita e despesa (leitura para todos, gerenciamento só para ADMIN)
-- CRUD de movimentações, sempre isoladas por usuário
-- Filtros por tipo, mês e período, com totais
 - Dashboard: saldo, resumo do mês, gastos por categoria e movimentações recentes
+- Movimentações: listagem, filtros por tipo, mês e período, totais, criação, edição e exclusão
+- Categorias de receita e despesa (leitura para todos, gerenciamento só para ADMIN)
 - Perfil: alterar nome, e-mail e senha
+- Layout responsivo (desktop e celular)
 - Respostas de erro padronizadas
 
-## Como rodar o back-end
+## Acesso
+
+O sistema só pode ser usado por usuários autenticados. Crie uma conta na tela de cadastro e entre com seu e-mail e senha. Cada usuário enxerga e altera apenas as próprias movimentações.
+
+Contas com perfil de administrador também gerenciam as categorias (criar, editar, ativar e desativar) pela API.
+
+## Estrutura
+
+```
+FinanTrack/
+├── backend/    API em Spring Boot
+└── frontend/   Interface em React
+```
+
+## Como rodar
 
 ### Pré-requisitos
 
 - Java 17
-- MySQL instalado e em execução na porta 3306
+- MySQL em execução na porta 3306
+- Node.js (versão LTS recente)
+
+### 1. Back-end
 
 O banco `finantrack` é criado automaticamente na primeira execução, e as categorias iniciais são inseridas pelo `data.sql`.
 
-### Variáveis de ambiente
+Variáveis de ambiente:
 
 | Variável | Obrigatória | Descrição |
 |---|---|---|
@@ -48,16 +70,32 @@ Para gerar uma chave segura no PowerShell:
 $b = New-Object byte[] 48; (New-Object Security.Cryptography.RNGCryptoServiceProvider).GetBytes($b); [Convert]::ToBase64String($b)
 ```
 
-### Executando
+Executando:
 
 ```bash
 cd backend
 ./mvnw spring-boot:run
 ```
 
-No Windows, use `mvnw.cmd spring-boot:run`. A API sobe em `http://localhost:8080`.
+No Windows, use `mvnw.cmd spring-boot:run`. A API sobe em `http://localhost:8080`, e a documentação interativa fica em `http://localhost:8080/swagger-ui.html`.
 
-A documentação interativa fica em `http://localhost:8080/swagger-ui.html`.
+### 2. Front-end
+
+Crie o arquivo `frontend/.env` com o endereço da API (se ele ainda não existir):
+
+```
+VITE_API_URL=http://localhost:8080
+```
+
+Depois:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+O site abre em `http://localhost:5173`, que é o único endereço liberado no CORS do back-end.
 
 ### Criando um administrador
 
@@ -84,7 +122,7 @@ Todas as rotas, exceto `/auth/**` e o Swagger, exigem o cabeçalho `Authorizatio
 
 | Método | Rota | Acesso | Descrição |
 |---|---|---|---|
-| GET | `/categorias?tipo=DESPESA` | Logado | Categorias ativas do tipo informado |
+| GET | `/categorias?tipo=DESPESA` | Logado | Categorias ativas do tipo informado (`RECEITA` ou `DESPESA`) |
 | GET | `/categorias/todas` | ADMIN | Todas as categorias, ativas e inativas |
 | POST | `/categorias` | ADMIN | Cria categoria |
 | PUT | `/categorias/{id}` | ADMIN | Edita categoria |
@@ -131,9 +169,3 @@ Todas as rotas, exceto `/auth/**` e o Swagger, exigem o cabeçalho `Authorizatio
 ```
 
 O campo `campos` aparece apenas em erros de validação.
-
-## Próximos passos
-
-- Front-end em React
-- Login com Google, recuperação de senha e foto de perfil
-- Testes automatizados
