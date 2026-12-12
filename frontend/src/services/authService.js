@@ -24,3 +24,7 @@ export function usuarioSalvo() {
     const texto = localStorage.getItem('usuario')
     return texto ? JSON.parse(texto) : null
 }
+
+export function salvarUsuario(usuario) {
+    localStorage.setItem('usuario', JSON.stringify(usuario))
+}
