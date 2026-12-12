@@ -6,12 +6,13 @@ import Cadastro from './pages/Cadastro';
 import Dashboard from './pages/Dashboard';
 import Movimentacoes from './pages/Movimentacoes';
 import Perfil from './pages/Perfil';
+import RotaPublica from './components/RotaPublica';
 
 function App() {
   return (
     <Routes>
-      <Route path="/login" element={<Login />} />
-      <Route path="/cadastro" element={<Cadastro />} />
+      <Route path="/login" element={<RotaPublica><Login/></RotaPublica>} />
+      <Route path="/cadastro" element={<RotaPublica><Cadastro/></RotaPublica>} />
 
       <Route
         element={

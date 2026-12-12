@@ -93,11 +93,6 @@
     color: #0f172a;
 }
 
-.campo__topo {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-}
 
 .campo__entrada {
     display: flex;
@@ -140,11 +135,6 @@
     font-weight: 500;
     color: #10b981;
     text-decoration: none;
-}
-
-.auth__link--desativado {
-    color: #94a3b8;
-    pointer-events: none;
 }
 
 .botao {
@@ -276,4 +266,93 @@
     border-radius: 50%;
     background: rgba(16, 185, 129, 0.2);
     color: #34d399;
+}
+
+
+/* Sessão expirou (estilização) */
+.auth__aviso {
+    margin-top: 16px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fffbeb;
+    color: #b45309;
+    font-size: 0.8rem;
+}
+
+
+
+/* sidebar no celular */
+.topo-mobile,
+.sidebar__fundo,
+.sidebar__fechar {
+    display: none;
+}
+
+.layout__conteudo {
+    min-width: 0;
+}
+
+
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .topo-mobile {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px;
+        border-bottom: 1px solid #e2e8f0;
+        background: #fff;
+    }
+
+    .topo-mobile__menu {
+        display: grid;
+        place-items: center;
+        margin-right: 4px;
+        border: none;
+        background: transparent;
+        color: #0f172a;
+        cursor: pointer;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 50;
+        width: 260px;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+    }
+
+    .sidebar--aberta {
+        transform: translateX(0);
+    }
+
+    .sidebar__fundo {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        background: rgba(15, 23, 42, 0.45);
+    }
+
+    .sidebar__fechar {
+        display: grid;
+        place-items: center;
+        margin-left: auto;
+        border: none;
+        background: transparent;
+        color: #64748b;
+        cursor: pointer;
+    }
+
+    .layout__conteudo {
+        padding: 20px 16px;
+    }
 }

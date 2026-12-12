@@ -304,3 +304,47 @@
     font-size: 0.85rem;
     color: #94a3b8;
 }
+
+
+/* Responsividade para o celular */
+@media (max-width: 700px) {
+    .pagina__topo {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .pagina__topo .botao {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .cards {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .card--escuro {
+        grid-column: 1 / -1;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .card__valor {
+        font-size: 1.15rem;
+    }
+
+    .card--escuro .card__valor {
+        font-size: 1.5rem;
+    }
+
+    .bloco__topo {
+        flex-wrap: wrap;
+    }
+
+    .resumo-mes {
+        grid-template-columns: 1fr;
+    }
+}

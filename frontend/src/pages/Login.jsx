@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Mail, Lock, Eye, EyeOff, ArrowUp, ArrowDown } from 'lucide-react';
 import AuthLayout from '../components/AuthLayout';
@@ -37,6 +37,14 @@ function Login() {
     const [erro, setErro] = useState('')
     const [carregando, setCarregando] = useState(false)
 
+    const [sessaoExpirada] = useState(
+        () => sessionStorage.getItem('sessaoExpirada') === '1'
+    )
+
+    useEffect(() => {
+        sessionStorage.removeItem('sessaoExpirada')
+    }, [])
+
     async function aoEnviar(evento) {
         evento.preventDefault()
         setErro('')
@@ -64,6 +72,10 @@ function Login() {
                 <p className="auth__sucesso">Conta criada com sucesso! Faça login para continuar.</p>
             )}
 
+            {sessaoExpirada && (
+                <p className="auth__aviso">Sua sessão expirou. Entre novamente para continuar.</p>
+            )}
+
             <form className="auth__form" onSubmit={aoEnviar}>
                 <div className="campo">
                     <label htmlFor="email">E-mail</label>
@@ -81,12 +93,7 @@ function Login() {
                 </div>
 
                 <div className="campo">
-                    <div className="campo__topo">
-                        <label htmlFor="senha">Senha</label>
-                        <span className="auth__link auth__link--desativado">
-                            Esqueceu sua senha?
-                        </span>
-                    </div>
+                    <label htmlFor="senha">Senha</label>
                     <div className="campo__entrada">
                         <Lock size={16} />
                         <input

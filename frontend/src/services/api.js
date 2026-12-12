@@ -14,4 +14,21 @@ api.interceptors.request.use((config) => {
     return config
 })
 
+api.interceptors.response.use(
+    (resposta) => resposta,
+    (erro) => {
+        const status = erro.response?.status
+        const ehRotaDeAuth = erro.config?.url?.startsWith('/auth/')
+
+        if (status === 401 && !ehRotaDeAuth) {
+            localStorage.removeItem('token')
+            localStorage.removeItem('usuario')
+            sessionStorage.setItem('sessaoExpirada', '1')
+            window.location.href = '/login'
+        }
+
+        return Promise.reject(erro)
+    }
+)
+
 export default api;
