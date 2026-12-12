@@ -1,0 +1,135 @@
+.perfil {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 740px;
+}
+
+.perfil .bloco {
+    margin-top: 0;
+}
+
+.perfil__cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.perfil__avatar {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #10b981;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.perfil__nome {
+    font-size: 1.05rem;
+    color: #0f172a;
+}
+
+.perfil__email {
+    margin-top: 2px;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.perfil__form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.perfil__campo label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #0f172a;
+}
+
+.perfil__campo input {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    font: inherit;
+    font-size: 0.85rem;
+    color: #0f172a;
+}
+
+.perfil__campo input:focus {
+    outline: none;
+    border-color: #10b981;
+    background: #fff;
+}
+
+.perfil__campo input:disabled {
+    background: #f1f5f9;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+.perfil__botao {
+    align-self: flex-start;
+    padding: 0 20px;
+}
+
+.perfil__sucesso {
+    margin-top: 0;
+}
+
+
+.perfil__email-linha {
+    display: flex;
+    gap: 8px;
+}
+
+.perfil__email-linha input {
+    flex: 1;
+}
+
+.perfil__alterar {
+    padding: 0 18px;
+}
+
+
+
+.perfil__grade {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.perfil__sair {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    height: 42px;
+    border: none;
+    border-radius: 10px;
+    background: #fff1f2;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #e11d48;
+    cursor: pointer;
+}
+
+.perfil__sair:hover {
+    background: #ffe4e6;
+}
+
+@media (max-width: 600px) {
+    .perfil__grade {
+        grid-template-columns: 1fr;
+    }
+}

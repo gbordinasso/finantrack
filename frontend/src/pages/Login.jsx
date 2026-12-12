@@ -113,12 +113,6 @@ function Login() {
                 <button type="submit" className="botao botao--escuro" disabled={carregando}>
                     {carregando ? 'Entrando...' : 'Entrar'}
                 </button>
-
-                <div className="auth__divisor">ou</div>
-
-                <button type="button" className="botao botao--claro" disabled title="Em breve">
-                    Continuar com Google
-                </button>
             </form>
 
             <p className="auth__troca">

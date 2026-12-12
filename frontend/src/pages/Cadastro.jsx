@@ -160,12 +160,6 @@ function Cadastro() {
                 <button type="submit" className="botao botao--escuro" disabled={carregando}>
                     {carregando ? 'Criando conta...' : 'Criar conta'}
                 </button>
-
-                <div className="auth__divisor">ou</div>
-
-                <button type="button" className="botao botao--claro" disabled title="Em breve">
-                    Cadastrar com Google
-                </button>
             </form>
 
             <p className="auth__troca">

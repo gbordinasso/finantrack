@@ -17,8 +17,13 @@ export function AuthProvider({ children }) {
         setUsuario(null)
     }
 
+    function atualizarUsuario(dados) {
+        authService.salvarUsuario(dados)
+        setUsuario(dados)
+    }
+
     return (
-        <AuthContext.Provider value={{ usuario, entrar, sair }}>
+        <AuthContext.Provider value={{ usuario, entrar, sair, atualizarUsuario }}>
             {children}
         </AuthContext.Provider>
     )
